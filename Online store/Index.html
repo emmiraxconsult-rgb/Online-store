@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dash Groceries</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <div class="nav-wrapper">
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="index.html" class="brand">Dash Groceries</a>
+
+      <button class="hamburger" id="hamburger" type="button"
+              aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-list">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-list" id="nav-list">
+        <li class="nav-item"><a href="index.html">Home</a></li>
+        <li><a href="#">Log In</a></li>
+        <li><a href="#">Order Online</a></li>
+        <li><a href="#">About Us</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- HERO -->
+  <div class="image-holder">
+    <!-- Put your hero image in an "images" folder next to this file.
+         A C:\ path only works on your own computer. -->
+    <img id="background-img" src="C:\Users\USER\Downloads\Bakul Beli-belah Penuh Hasil Segar.png" alt="Basket full of fresh groceries">
+    <h1 id="caption-1">GROCERY SHOPPING <br> DONE ONLINE</h1>
+  </div>
+
+  <!-- CATEGORIES -->
+  <h1 id="pop-cat">POPULAR CATEGORIES</h1>
+  <hr class="divider">
+
+  <section>
+    <div class="featured-wrapper">
+      <div class="product-container">
+        <p class="cat-text">Dairy Products</p>
+        <img src="https://images.unsplash.com/photo-1506617420156-8e4536971650?q=80&w=1423&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Dairy products">
+        <div class="btn-container">
+          <button class="view-more-btn" type="button">VIEW MORE</button>
+        </div>
+      </div>
+
+      <div class="product-container">
+        <p class="cat-text">Cold Meat</p>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSneubPfjnTKRxK7o1DK6bVj71vvHfSr9k5XVMtwDqwbw&s=10" alt="Cold meat">
+        <div class="btn-container">
+          <button class="view-more-btn" type="button">VIEW MORE</button>
+        </div>
+      </div>
+
+      <div class="product-container">
+        <p class="cat-text">Fruit and Veg</p>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStoyPFv4HKKT876IhsTlf2Pdcwav0H8b3W-I8DJnBDQA&s=10" alt="Fruit and vegetables">
+        <div class="btn-container">
+          <button class="view-more-btn" type="button">VIEW MORE</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL ICONS -->
+  <div id="social-media-container">
+    <div id="facebook-icon-container">
+      <img src="C:\Users\USER\Downloads\slazzer_editor_download face.png" alt="Facebook">
+    </div>
+    <div id="twitter-icon-container">
+      <img src="C:\Users\USER\Downloads\slazzer_editor_download twit.png" alt="Twitter">
+    </div>
+    <div id="insta-icon-container">
+      <img src="C:\Users\USER\Downloads\slazzer_editor_download insta.png" alt="Instagram">
+    </div>
+  </div>
+
+  <!-- CONTACT FORM -->
+  <div class="form-container" id="form-container">
+    <button type="button" class="form-head-container" id="form-toggle" aria-expanded="false">
+      <img src="C:\Users\USER\Downloads\contact_support_40dp_FFFFFF_FILL0_wght400_GRAD0_opsz40.png" id="email-icon" alt="">
+      <span id="contact-us-label">Contact us</span>
+    </button>
+    <form action="action_page.php" method="post">
+      <label class="form-item" for="fname">First Name</label>
+      <input type="text" id="fname" name="firstname" placeholder="Your name..">
+
+      <label class="form-item" for="lname">Last Name</label>
+      <input type="text" id="lname" name="lastname" placeholder="Your last name..">
+
+      <label class="form-item" for="subject">Subject</label>
+      <textarea id="subject" name="subject" placeholder="How can we help?"></textarea>
+
+      <input type="submit" value="Submit" id="submit-btn">
+    </form>
+  </div>
+
+  <script>
+    // Hamburger menu
+    var burger = document.getElementById('hamburger');
+    var navList = document.getElementById('nav-list');
+    burger.addEventListener('click', function () {
+      var open = navList.classList.toggle('open');
+      burger.classList.toggle('active', open);
+      burger.setAttribute('aria-expanded', open);
+    });
+    // Close menu after tapping a link
+    navList.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        navList.classList.remove('open');
+        burger.classList.remove('active');
+        burger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Contact form slide-up (works on touch devices, where :hover doesn't)
+    var form = document.getElementById('form-container');
+    var toggle = document.getElementById('form-toggle');
+    toggle.addEventListener('click', function () {
+      var open = form.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+/* Dash Groceries - responsive stylesheet */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- NAVIGATION ---------- */
+.nav-wrapper {
+  background-color: #00b300;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 16px;
+  position: relative;
+}
+
+.brand {
+  display: none; /* shown only when hamburger is active */
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  width: 100%;
+}
+
+.nav-list li {
+  margin: 0;
+}
+
+.nav-list li a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 18px 22px;
+}
+
+.nav-list li a:hover {
+  background-color: darkorange;
+}
+
+.nav-list li a:active {
+  background-color: chartreuse;
+}
+
+.nav-item {
+  color: aliceblue;
+}
+
+/* Hamburger button (hidden on desktop) */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  width: 48px;
+  height: 48px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: white;
+  border-radius: 2px;
+  transition: transform .3s, opacity .3s;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ---------- HERO ---------- */
+.image-holder {
+  position: relative;
+  overflow: hidden;
+}
+
+#background-img {
+  width: 100%;
+  height: auto;
+  min-height: 180px;
+  object-fit: cover;
+}
+
+#caption-1 {
+  position: absolute;
+  top: 20%;
+  left: 5%;
+  width: 45%;
+  max-width: 500px;
+  margin: 0;
+  text-align: left;
+  color: black;
+  font-size: clamp(1rem, 3vw, 2.6rem);
+  line-height: 1.2;
+  animation: caption-fade 2s ease-out;
+}
+
+@keyframes caption-fade {
+  0%   { opacity: 0; transform: translateY(-40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- CATEGORIES ---------- */
+#pop-cat {
+  text-align: center;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  margin: 24px 16px 12px;
+}
+
+.divider {
+  width: 90%;
+  max-width: 1300px;
+  margin: 0 auto 20px;
+}
+
+.featured-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 90%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding-bottom: 100px; /* room for fixed contact form */
+}
+
+.product-container {
+  background-color: #4CAF50;
+  text-align: center;
+  border-radius: 20px;
+  border: 2px solid #4CAF50;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: product-container-anim 1.5s ease-out;
+}
+
+@keyframes product-container-anim {
+  0%   { opacity: 0; transform: translateY(80px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.cat-text {
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  font-weight: bold;
+  color: white;
+  margin: 16px 8px 12px;
+}
+
+.product-container img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.btn-container {
+  background-color: white;
+  padding: 16px;
+  margin-top: auto;
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+}
+
+.view-more-btn {
+  background-color: #4CAF50;
+  border: none;
+  color: white;
+  padding: 10px 18px;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 0.9rem;
+}
+
+.view-more-btn:hover {
+  background-color: darkorange;
+}
+
+/* ---------- SOCIAL ICONS ---------- */
+#social-media-container {
+  background-color: black;
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  cursor: pointer;
+}
+
+#social-media-container img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+#facebook-icon-container,
+#twitter-icon-container,
+#insta-icon-container {
+  padding: 6px;
+  transition: padding .5s;
+}
+
+#facebook-icon-container { background-color: #395598; }
+#twitter-icon-container  { background-color: #1cb7eb; }
+#insta-icon-container    { background-color: #eb4e6d; }
+
+#facebook-icon-container:hover,
+#twitter-icon-container:hover,
+#insta-icon-container:hover {
+  padding-left: 20px;
+}
+
+/* ---------- CONTACT FORM ---------- */
+.form-container {
+  background-color: #323232;
+  width: 330px;
+  max-width: 100%;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  z-index: 20;
+  transform: translateY(calc(100% - 56px)); /* only the header peeks out */
+  transition: transform .5s;
+}
+
+.form-container.open {
+  transform: translateY(0);
+}
+
+@media (hover: hover) {
+  .form-container:hover {
+    transform: translateY(0);
+  }
+}
+
+.form-head-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background-color: #000000;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  min-height: 56px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+#email-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+#contact-us-label {
+  color: white;
+}
+
+.form-container form {
+  padding: 14px 15px 10px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.form-item {
+  display: block;
+  color: white;
+  margin-bottom: 4px;
+}
+
+.form-container input[type="text"],
+.form-container textarea {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 14px;
+  border: none;
+  border-radius: 4px;
+  font: inherit;
+}
+
+#subject {
+  height: 100px;
+  resize: vertical;
+}
+
+#submit-btn {
+  background-color: #4CAF50;
+  border: none;
+  color: white;
+  padding: 9px 18px;
+  cursor: pointer;
+  border-radius: 5px;
+  margin-bottom: 8px;
+}
+
+#submit-btn:hover {
+  background-color: darkorange;
+}
+
+/* ---------- TABLET (up to 1024px): hamburger + 2 columns ---------- */
+@media (max-width: 1024px) {
+  .brand {
+    display: block;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-list {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #00b300;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, .2);
+  }
+
+  .nav-list.open {
+    display: flex;
+  }
+
+  .nav-list li a {
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255, 255, 255, .25);
+  }
+
+  .featured-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- MOBILE (up to 600px): single column ---------- */
+@media (max-width: 600px) {
+  .featured-wrapper {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .product-container img {
+    height: 180px;
+  }
+
+  #caption-1 {
+    top: 12%;
+    width: 55%;
+  }
+
+  #social-media-container img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .form-container {
+    width: 100%;
+    border-radius: 10px 10px 0 0;
+  }
+}
